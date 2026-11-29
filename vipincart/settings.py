@@ -33,6 +33,9 @@ INSTALLED_APPS = [
     'login',
     'account',
     'modelfrom',
+    'rest_framework',
+    'rest_framework.authtoken',
+    'api_app'
     
     
 ]

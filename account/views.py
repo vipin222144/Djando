@@ -67,7 +67,7 @@ def dash(request):
 
 @login_required(login_url='login')
 def home(request):
-    return render(request, 'box/index.html')
+    return render(request, 'index.html')
 
 @login_required(login_url='login')
 def contact(request):
