@@ -1,0 +1,32 @@
+
+.main {
+    min-height: 100vh;
+    background-image: url(ii.jpg);
+    background-size:cover;
+    color: aliceblue;
+    
+     
+}
+h1{
+    color: brown;
+    background: rgb(204, 204, 30);
+    margin: 0%;
+    padding: 0%;
+}
+h2{
+    margin: 40px;
+}
+
+.f{
+     background: rgb(121, 118, 118);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    margin-top: auto;
+    padding: 40px;
+    width: 100%;
+}
+.p{
+    background-color: brown;
+    background: transparent;
+}
