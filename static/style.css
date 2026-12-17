@@ -10,15 +10,14 @@
 h1{
     color: brown;
     background: rgb(204, 204, 30);
-    margin: 0%;
-    padding: 0%;
+    
 }
 h2{
     margin: 40px;
 }
 
 .f{
-     background: rgb(121, 118, 118);
+     background: rgb(46, 45, 45);
     color: white;
     padding: 20px;
     text-align: center;
@@ -30,3 +29,4 @@ h2{
     background-color: brown;
     background: transparent;
 }
+

@@ -14,4 +14,7 @@ urlpatterns = [
      path('subdata/', views.subdata ,name='subdata'),
      path('ch/', auth_views.PasswordChangeView.as_view(template_name='box/chenge_password.html', success_url='/login/' ), name='ch'),
 
+    path('add-to-cart/<int:product_id>/', views.add_to_cart, name='add_to_cart'),
+    path('cart', views.view_cart, name='view_cart'),
+
 ]

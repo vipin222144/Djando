@@ -20,7 +20,8 @@ urlpatterns = [
     path('form/', include('login.urls')),
     path('account/', include('account.urls')),
     path('models/', include('modelfrom.urls')),
-   path('api/', include('api_app.urls'))
+   path('api/', include('api_app.urls')),
+     #path('cart/', include('cart.urls')),
      
 ]
 

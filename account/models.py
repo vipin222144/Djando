@@ -7,6 +7,7 @@ class Subject(models.Model):
     pdf = models.FileField(upload_to='pdfs/')
     code=models.IntegerField()
     time = models.DateTimeField(auto_now_add=True)
+    price = models.PositiveIntegerField(default=0)
 
     def __str__(self):
         return self.name

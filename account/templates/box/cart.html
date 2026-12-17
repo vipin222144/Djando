@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Cart</title>
+</head>
+<body>
+
+<h1>My Shopping Cart 🛒</h1>
+
+{% for item in cart_items %}
+
+<div style="border:1px solid gray; padding:15px; margin:10px;">
+
+    <h3>{{ item.product.name }}</h3>
+
+    <p>Price: ₹{{ item.product.price }}</p>
+
+    <p>Quantity: {{ item.quantity }}</p>
+
+    <p>Subtotal: ₹{{ item.subtotal }}</p>
+
+</div>
+
+{% empty %}
+
+<h3>Your Cart is Empty!</h3>
+
+{% endfor %}
+
+<h2>Total: ₹{{ total }}</h2>
+
+<a href="{% url 'home' %}">Continue Shopping</a>
+
+</body>
+</html>

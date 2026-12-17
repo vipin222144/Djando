@@ -1,10 +1,12 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from .forms import SignupForm
 from django.contrib.auth import authenticate, login
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import logout
 from .models import Subject
+from django_ratelimit.decorators import ratelimit
+
 
 def signup_view(request):
 
@@ -32,7 +34,14 @@ def signup_view(request):
         {'form': form}
     )
 
-    #login
+#timeLimit
+@ratelimit(
+    key='ip',
+    rate='2/5m',
+    method='POST',
+    block=True
+              )
+#login
 def login_view(request):
 
     if request.method == "POST":
@@ -67,7 +76,8 @@ def dash(request):
 
 @login_required(login_url='login')
 def home(request):
-    return render(request, 'index.html')
+    subject = Subject.objects.all()
+    return render(request, 'index.html',{'subject':subject})
 
 @login_required(login_url='login')
 def contact(request):
@@ -114,4 +124,44 @@ def subdata(request):
     subjects = Subject.objects.all()
     return render(request,'box/subdata.html',{
         'subjects':subjects
+    })
+
+
+def add_to_cart(request, product_id):
+
+    subject = get_object_or_404(Subject, id=product_id)
+
+    cart = request.session.get('cart', {})
+
+    product_id = str(subject.id)
+
+    cart[product_id] = cart.get(product_id, 0) + 1
+
+    request.session['cart'] = cart
+
+    return redirect('home')
+
+def view_cart(request):
+
+    cart = request.session.get('cart', {})
+
+    cart_items = []
+    total = 0
+
+    for product_id, quantity in cart.items():
+
+        product = get_object_or_404(Subject, id=product_id)
+
+        subtotal = product.price * quantity
+        total += subtotal
+
+        cart_items.append({
+            'subect': subject,
+            'quantity': quantity,
+            'subtotal': subtotal
+        })
+
+    return render(request, 'box/cart.html', {
+        'cart_items': cart_items,
+        'total': total
     })

@@ -50,7 +50,8 @@
         <th>PDF</th>         
         <th>Code</th>         
         <th>Title</th>   
-        <th>Time</th>   
+        <th>Time</th> 
+        <th>cart</th>  
         </tr>
 
 
@@ -69,6 +70,7 @@
     <td>{{ sub.code }}</td>
     <td>{{ sub.title }}</td>
      <td>{{ sub.time }}</td>
+     <td><a href="{% url 'add_to_cart' sub.id %}">add</a></td>
 </tr>
 
 {% empty %}

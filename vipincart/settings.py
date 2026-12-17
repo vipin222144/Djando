@@ -31,7 +31,8 @@ INSTALLED_APPS = [
     'modelfrom',
     'rest_framework',
     'rest_framework.authtoken',
-    'api_app'
+    'api_app',
+    
     
     
 ]
@@ -79,7 +80,21 @@ DATABASES = {
         'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
+'''
 
+DATABASES = {
+    'mssql_db': {
+        'ENGINE': 'mssql',
+        'NAME': 'django',
+        'HOST': r'localhost\SQLEXPRESS',
+        'PORT': '',
+        'OPTIONS': {
+            'driver': 'ODBC Driver 18 for SQL Server',
+            'extra_params': 'Trusted_Connection=yes;TrustServerCertificate=yes;',
+        },
+    },
+}
+'''
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
@@ -185,12 +200,7 @@ STORAGES = {
     },
 }
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
-}
+
 
 
 REST_FRAMEWORK = {
@@ -209,3 +219,18 @@ REST_FRAMEWORK = {
     ],
 }
 '''
+
+# Session expires after 24 hours
+SESSION_COOKIE_AGE = 86400  #24*60*60
+# Expire session when browser closes = False
+SESSION_EXPIRE_AT_BROWSER_CLOSE = False
+# Save session on every request
+SESSION_SAVE_EVERY_REQUEST = False
+
+#rete limit
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+        'LOCATION': 'pms-cache',
+    }
+}
