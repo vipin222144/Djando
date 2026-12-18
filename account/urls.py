@@ -3,11 +3,10 @@ from . import views
 from django.contrib.auth import views as auth_views
 
 urlpatterns = [
-    path('', views.signup_view, name='signup'),
+     path('', views.signup_view, name='signup'),
      path('login/', views.login_view, name='login'),
-     path('dashboard/', views.dashboard, name='dashboard'),
      path('logout/', views.logout_view, name='logout'),
-     path('dash/',views.dash,name='dash'),
+     path('about/',views.about,name='about'),
      path('home/',views.home,name='home'),
      path('contact/',views.contact,name='contact'),
      path('subject/', views.subject ,name='subject'),

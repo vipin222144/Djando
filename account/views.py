@@ -65,23 +65,20 @@ def login_view(request):
 
     return render(request, 'box/login.html')
 
-#dasbord
+
+
 @login_required(login_url='login')
-def dashboard(request):
-    return render(request, 'box/dashbord.html')
+def about(request):
+    return render(request, 'box/about.html')
 
 #@login_required(login_url='login')
-def dash(request):
-    return render(request, 'about.html')
-
-@login_required(login_url='login')
 def home(request):
     subject = Subject.objects.all()
-    return render(request, 'index.html',{'subject':subject})
+    return render(request, 'box/index.html',{'subject':subject})
 
 @login_required(login_url='login')
 def contact(request):
-    return render(request, 'home.html')
+    return render(request, 'box/contact.html')
 
     
 
@@ -156,7 +153,7 @@ def view_cart(request):
         total += subtotal
 
         cart_items.append({
-            'subect': subject,
+            'product': product,
             'quantity': quantity,
             'subtotal': subtotal
         })
@@ -165,3 +162,6 @@ def view_cart(request):
         'cart_items': cart_items,
         'total': total
     })
+
+
+
