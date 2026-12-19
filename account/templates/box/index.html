@@ -1,133 +1,110 @@
-    <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Startup Engineer</title>
     <!-- Bootstrap CSS CDN -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-<style>
-    .sec{
-          display: flex;
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .sec {
+            display: flex;
             flex-wrap: wrap;
             gap: 20px;
-    }
-    
-        
-    
-</style>
+        }
+    </style>
 </head>
 <body>
 
     <nav class="bg-warning navbar navbar-expand-lg navbar-light ">
-     <div class="container">
-        <a class="navbar-brand" href="#">Startup Engineer</a>
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <h3>Startup Engineer</h3>
+            </a>
 
-         <button class="navbar-toggler" type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarMenu">
-          <span class="navbar-toggler-icon"></span>
-         </button>
-
-
-<div class="collapse navbar-collapse" id="navbarMenu">
- <ul class="nav">
-            
-            <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
-            <li class="nav-item"><a  class="nav-link" href="{% url 'about'%}">About</a></li>
-            <li class="nav-item"> <a class="nav-link" href="{% url 'contact'%}">Contact</a></li>
-            <li class="nav-item"> <a class="nav-link" href="{% url 'student_create'%}">From</a></li>
-            <li class="nav-item"> <a class="nav-link" href="{% url 'subject'%}">Uplode_pdf</a></li>
-            <li class="nav-item"> <a class="nav-link" href="{% url 'subdata'%}">PDF</a></li>
-            <li class="nav-item"> <a class="nav-link" href="{% url 'ch'%}"> User, {{ request.user.username }}</a></li>
-            <li class="nav-item"> <a class="nav-link"href="{% url 'view_cart' %}">🛒Cart</a></li>
-            <li class="nav-item">{% if user.is_authenticated %}<a href="{% url 'logout' %}" class="btn btn-danger btn-sm" style="margin: 5px;">Logout</a>
-            {% else %}<a href="{% url 'login' %}" class="btn btn-success btn-sm" style="margin: 5px;"> Login </a>
-            {% endif %}</li>
-        </ul>
-</div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
 
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="nav  navbar-nav ms-auto">
 
+                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'about'%}">About</a></li>
+                    <li class="nav-item"> <a class="nav-link" href="{% url 'contact'%}">Contact</a></li>
+                    <li class="nav-item"> <a class="nav-link" href="{% url 'student_create'%}">From</a></li>
+                    <li class="nav-item"> <a class="nav-link" href="{% url 'subject'%}">Uplode_pdf</a></li>
+                    <li class="nav-item"> <a class="nav-link" href="{% url 'subdata'%}">PDF</a></li>
+                    <li class="nav-item"> <a class="nav-link" href="{% url 'ch'%}"> User, {{ request.user.username }}</a></li>
+                    <li class="nav-item"> <a class="nav-link" href="{% url 'view_cart' %}">🛒Cart</a></li>
+                    <li class="nav-item">{% if user.is_authenticated %}<a href="{% url 'logout' %}"
+                            class="btn btn-danger btn-sm" style="margin: 5px;">Logout</a>
+                        {% else %}<a href="{% url 'login' %}" class="btn btn-success btn-sm" style="margin: 5px;"> Login
+                        </a>
+                        {% endif %}</li>
+                </ul>
+            </div>
 
-
-
-<!--
-<ul class="nav">
-            <h3>Startup Engineer</h3>
-            <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
-            <li class="nav-item"><a  class="nav-link" href="{% url 'about'%}">About</a></li>
-            <li class="nav-item"> <a class="nav-link" href="{% url 'contact'%}">Contact</a></li>
-            <li class="nav-item"> <a class="nav-link" href="{% url 'student_create'%}">From</a></li>
-            <li class="nav-item"> <a class="nav-link" href="{% url 'subject'%}">Uplode_pdf</a></li>
-            <li class="nav-item"> <a class="nav-link" href="{% url 'subdata'%}">PDF</a></li>
-            <li class="nav-item"> <a class="nav-link" href="{% url 'ch'%}"> User, {{ request.user.username }}</a></li>
-            <li class="nav-item"> <a class="nav-link"href="{% url 'view_cart' %}">🛒Cart</a></li>
-            <li class="nav-item">{% if user.is_authenticated %}<a href="{% url 'logout' %}" class="btn btn-danger btn-sm" style="margin: 5px;">Logout</a>
-            {% else %}<a href="{% url 'login' %}" class="btn btn-success btn-sm" style="margin: 5px;"> Login </a>
-            {% endif %}</li>
-        </ul>
--->
-
-         
         </div>
     </nav>
 
-<div class="hed"><p>Online Book Shopping</p></div>
+<!-- bootstrap js class in navbar
 
-<div class="sec container-fluid px-4">
-    
-    
- {% for sub in subject %}
-<section class="card" style="max-width: 320px">
-  
-  <div class="card-body">
-    <h5>Book: {{sub.name}}</h2>
-    
-    <h5 class="card-title">Title:{{sub.title}}</h4>
-    <I>pdf: {{sub.pdf}}</I>
-    <p>Code: {{sub.code}}</p>
-    <p>Uplode: {{sub.time}}</p>
-    <p>Price: {{sub.price}}</p>
-    
-    
+Attribute	                       काम
 
-{% if sub.image %}
-        <img src="{{ products.image.url}}"
-         width="200"
-         height="150"
-         alt="{{ sub.name }}">
-{% else %}
-    <p>No Image Available</p>
-{% endif %}
+data-bs-toggle="collapse"	        Menu को open/close करना
+data-bs-target="#navbarMenu"	    किस menu को open करना है
+data-bs-dismiss                  	किसी component को बंद करना
+data-bs-toggle="modal"	            Popup खोलना
+data-bs-toggle="dropdown"	        Dropdown खोलना
+-->
 
 
-    <form action="{% url 'add_to_cart' sub.id %}" method="POST">
-    {% csrf_token %}
-    <button type="submit" class="btn btn-warning btn-sm">Add to Cart</button>
-    <button class="btn btn-success btn-sm">Oder Now</button>
-</form>
-  </div>
-</section>
-{% empty %}
-    <p>No Subject Found</p>
-{% endfor %}
-</div>
-
-<br>
-<br>
+    <div class="sec container-fluid px-4 mt-1">
 
 
+        {% for sub in subject %}
+        <section class="card" style="max-width: 320px">
 
+            <div class="card-body">
+                <h5>Book: {{sub.name}}</h2>
 
+                    <h5 class="card-title">Title:{{sub.title}}</h4>
+                        
+                        <p>Code: {{sub.code}}</p>
+                       
+
+                        {% if sub.image %}
+                        <img src="{{ sub.image.url}}" width="200" height="150" alt="{{ sub.name }}">
+                        {% else %}
+                        <p>No Image Available</p>
+                        {% endif %}
+
+                         <p>Uplode: {{sub.time}}</p>
+                        <p>Price: {{sub.price}}</p>
+
+                        <form action="{% url 'add_to_cart' sub.id %}" method="POST">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-warning btn-sm">Add to Cart</button>
+                            <button class="btn btn-success btn-sm">Oder Now</button>
+                        </form>
+     </div>
+        </section>
+        {% empty %}
+        
+        {% endfor %}
+    </div>
 
     {% block content %}
-    
+
     {% endblock %}
 
     <footer class="text-bg-secondary fixed-bottom mt-auto">
         <p class="text-center">Copyright 2026</p>
     </footer>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>
