@@ -12,6 +12,9 @@
             flex-wrap: wrap;
             gap: 20px;
     }
+    nav{
+        position:;
+    }
 </style>
 </head>
 <body>
@@ -35,17 +38,9 @@
 
 
 <p>Online Book Shopping</p>
-
-
-
-
-
-
-
-
-
-
-<div class="sec">
+<div class="sec container-fluid px-4">
+    
+    
  {% for sub in subject %}
 <section class="card" style="max-width: 320px">
   
@@ -58,11 +53,22 @@
     <p>Uplode: {{sub.time}}</p>
     <p>Price: {{sub.price}}</p>
     
+    
+
+{% if sub.image %}
+        <img src="{{ products.image.url}}"
+         width="200"
+         height="150"
+         alt="{{ sub.name }}">
+{% else %}
+    <p>No Image Available</p>
+{% endif %}
+
 
     <form action="{% url 'add_to_cart' sub.id %}" method="POST">
     {% csrf_token %}
-    <button type="submit">Add to Cart</button>
-    <button>Buy Now</button>
+    <button type="submit" class="btn btn-warning btn-sm">Add to Cart</button>
+    <button class="btn btn-success btn-sm">Oder Now</button>
 </form>
   </div>
 </section>
