@@ -3,9 +3,11 @@
 <html>
 <head>
     <title>My Cart</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    
 </head>
 <body>
-
+<div class="container">
 <h1>My Shopping Cart 🛒</h1>
 
 {% for item in cart_items %}
@@ -31,6 +33,6 @@
 <h2>Total: ₹{{ total }}</h2>
 
 <a href="{% url 'home' %}">Continue Shopping</a>
-
+</div>
 </body>
 </html>

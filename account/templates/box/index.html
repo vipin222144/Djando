@@ -13,11 +13,17 @@
             flex-wrap: wrap;
             gap: 20px;
         }
+        .nav-link:hover {
+    position: relative;
+    color: white;
+    transition: color 0.3s ease;
+    border-top:1px;
+}
     </style>
 </head>
 <body>
 
-    <nav class="bg-warning navbar navbar-expand-lg navbar-light ">
+    <nav class="bg-warning navbar navbar-expand-lg navbar-light hover">
         <div class="container">
             <a class="navbar-brand" href="#">
                 <h3>Startup Engineer</h3>
@@ -28,14 +34,14 @@
             </button>
 
 
-            <div class="collapse navbar-collapse" id="navbarMenu">
+            <div class="collapse navbar-collapse" id="navbarMenu ">
                 <ul class="nav  navbar-nav ms-auto">
 
                     <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="{% url 'about'%}">About</a></li>
                     <li class="nav-item"> <a class="nav-link" href="{% url 'contact'%}">Contact</a></li>
                     <li class="nav-item"> <a class="nav-link" href="{% url 'student_create'%}">From</a></li>
-                    <li class="nav-item"> <a class="nav-link" href="{% url 'subject'%}">Uplode_pdf</a></li>
+                    <li class="nav-item"> <a class="nav-link" href="{% url 'admin:index'%}">Admin</a></li>
                     <li class="nav-item"> <a class="nav-link" href="{% url 'subdata'%}">PDF</a></li>
                     <li class="nav-item"> <a class="nav-link" href="{% url 'ch'%}"> User, {{ request.user.username }}</a></li>
                     <li class="nav-item"> <a class="nav-link" href="{% url 'view_cart' %}">🛒Cart</a></li>
