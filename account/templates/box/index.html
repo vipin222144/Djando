@@ -1,3 +1,5 @@
+
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,6 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Startup Engineer</title>
     <!-- Bootstrap CSS CDN -->
+      <link rel="stylesheet" href="{% static 'index.css' %}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         .sec {
@@ -18,6 +21,9 @@
     color: white;
     transition: color 0.3s ease;
     border-top:1px;
+}
+body{
+     
 }
     </style>
 </head>
@@ -34,7 +40,7 @@
             </button>
 
 
-            <div class="collapse navbar-collapse" id="navbarMenu ">
+            <div class="collapse navbar-collapse" id="navbarMenu">
                 <ul class="nav  navbar-nav ms-auto">
 
                     <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
