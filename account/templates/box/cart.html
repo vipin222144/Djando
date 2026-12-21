@@ -22,6 +22,33 @@
 
     <p>Subtotal: ₹{{ item.subtotal }}</p>
 
+
+<form action="{% url 'increase_quantity' item.product.id %}"
+          method="POST">
+        {% csrf_token %}
+        <button class="btn btn-success btn-sm" type="submit ">+</button>
+    </form>
+
+<!-- Decrease -->
+    <form action="{% url 'decrease_quantity' item.product.id %}"
+          method="POST">
+        {% csrf_token %}
+        <button class="minus" type="submit">-</button>
+        
+    </form>
+
+
+    <form action="{% url 'remove_from_cart' item.product.id %}"
+          method="POST">
+        {% csrf_token %}
+        <button class="btn btn-danger btn-sm" type="submit">Remove</button>
+    </form>
+
+
+
+
+
+    
 </div>
 
 {% empty %}

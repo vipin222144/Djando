@@ -163,5 +163,54 @@ def view_cart(request):
         'total': total
     })
 
+# Remove Product
+def remove_from_cart(request, product_id):
+
+    if request.method == 'POST':
+
+        cart = request.session.get('cart', {})
+        product_id = str(product_id)
+
+        if product_id in cart:
+            del cart[product_id]
+
+        request.session['cart'] = cart
+
+    return redirect('view_cart')
+
+# Increase Quantity
+def increase_quantity(request, product_id):
+
+    if request.method == 'POST':
+
+        cart = request.session.get('cart', {})
+        product_id = str(product_id)
+
+        if product_id in cart:
+            cart[product_id] += 1
+
+        request.session['cart'] = cart
+
+    return redirect('view_cart')
+
+
+# Decrease Quantity
+def decrease_quantity(request, product_id):
+
+    if request.method == 'POST':
+
+        cart = request.session.get('cart', {})
+        product_id = str(product_id)
+
+        if product_id in cart:
+            cart[product_id] -= 1
+
+            # Quantity zero होने पर Product Remove
+            if cart[product_id] <= 0:
+                del cart[product_id]
+
+        request.session['cart'] = cart
+
+    return redirect('view_cart')
 
 
