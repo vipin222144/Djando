@@ -33,7 +33,7 @@
     <form action="{% url 'decrease_quantity' item.product.id %}"
           method="POST">
         {% csrf_token %}
-        <button class="minus" type="submit">-</button>
+        <button class="btn btn-warning btn-sm" type="submit ">-</button>
         
     </form>
 
@@ -61,6 +61,11 @@
 
 <a href="{% url 'home' %}">Continue Shopping</a>
 <button type="button" class="btn btn-success btn-sm">Oder now</button>
+
+<a href="{% url 'checkout' %}"
+   class="btn btn-success">
+    Proceed to Checkout
+</a>
 </div>
 </body>
 </html>

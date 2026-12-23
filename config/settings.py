@@ -77,23 +77,30 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'db.sqlite3',
-    }
-}
-'''
-
-DATABASES = {
-    'mssql_db': {
-        'ENGINE': 'mssql',
-        'NAME': 'django',
-        'HOST': r'localhost\SQLEXPRESS',
-        'PORT': '',
-        'OPTIONS': {
-            'driver': 'ODBC Driver 18 for SQL Server',
-            'extra_params': 'Trusted_Connection=yes;TrustServerCertificate=yes;',
-        },
     },
+
+
+
+     'mssql': {
+        'ENGINE': 'mssql',
+        'NAME': 'vipincart',
+        'HOST': 'localhost',
+        'OPTIONS': {
+            'driver': 'ODBC Driver 17 for SQL Server',
+            'trusted_connection': 'yes',
+            'extra_params': 'TrustServerCertificate=yes;',
+        },
 }
-'''
+}
+
+
+
+
+    # Microsoft SQL Server
+
+
+
+
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators

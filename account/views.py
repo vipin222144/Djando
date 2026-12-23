@@ -4,7 +4,7 @@ from django.contrib.auth import authenticate, login
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import logout
-from .models import Subject
+from .models import Subject,Order,OrderItem
 from django_ratelimit.decorators import ratelimit
 
 
@@ -212,5 +212,68 @@ def decrease_quantity(request, product_id):
         request.session['cart'] = cart
 
     return redirect('view_cart')
+
+
+
+def checkout(request):
+    cart = request.session.get('cart', {})
+
+    if not cart:
+        return redirect('view_cart')
+
+    products = []
+    total = 0
+
+    for product_id, quantity in cart.items():
+        product = get_object_or_404(Subject, id=product_id)
+        subtotal = product.price * quantity
+
+        products.append({
+            'product': product,
+            'quantity': quantity,
+            'subtotal': subtotal
+        })
+
+        total += subtotal
+
+    if request.method == 'POST':
+        order = Order.objects.create(
+            customer_name=request.POST.get('customer_name'),
+            mobile=request.POST.get('mobile'),
+            email=request.POST.get('email'),
+            address=request.POST.get('address'),
+            city=request.POST.get('city'),
+            state=request.POST.get('state'),
+            pincode=request.POST.get('pincode'),
+            payment_method=request.POST.get('payment_method'),
+            total_amount=total
+        )
+        for item in products:
+            OrderItem.objects.create(
+                order=order,
+                product=item['product'],
+                quantity=item['quantity'],
+                price=item['product'].price
+            )
+
+        request.session['cart'] = {}
+        request.session.modified = True
+
+        return redirect('order_success', order_id=order.id)
+
+    return render(request, 'box/checkout.html', {
+        'products': products,
+        'total': total
+    })
+
+
+def order_success(request, order_id):
+    order = get_object_or_404(Order, id=order_id)
+
+    return render(request, 'box/order_success.html', {
+        'order': order
+    })
+
+
 
 
