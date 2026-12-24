@@ -25,15 +25,10 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    
     'account',
-    'modelfrom',
     'rest_framework',
     'rest_framework.authtoken',
-    'api_app',
-    
-    
-    
+    'api_app',  
 ]
 
 MIDDLEWARE = [

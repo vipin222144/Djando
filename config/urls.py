@@ -1,11 +1,8 @@
 from django.contrib import admin
 from django.urls import path,include
 from account import views
-from modelfrom import views
-from index import views
 from django.conf import settings
 from django.contrib import admin
-from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 from api_app import views as mm
@@ -13,10 +10,8 @@ from api_app import views as mm
 
 
 urlpatterns = [
-    path('',views.first, name='first'),
+    path('', include('account.urls')),
     path('admin/', admin.site.urls),
-    path('account/', include('account.urls')),
-    path('models/', include('modelfrom.urls')),
     path('api/', include('api_app.urls')),   
 ]
 

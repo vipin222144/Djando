@@ -3,7 +3,8 @@ from . import views
 from django.contrib.auth import views as auth_views
 
 urlpatterns = [
-     path('', views.signup_view, name='signup'),
+     path('signup', views.signup_view, name='signup'),
+     path('', views.first, name='first'),
      path('login/', views.login_view, name='login'),
      path('logout/', views.logout_view, name='logout'),
      path('about/',views.about,name='about'),
@@ -20,5 +21,8 @@ urlpatterns = [
     path('decrease/<int:product_id>/', views.decrease_quantity, name='decrease_quantity'),
     path('checkout/', views.checkout, name='checkout'),
     path( 'order-success/<int:order_id>/', views.order_success,name='order_success'),
+    path('checkout/',
+     views.checkout,
+     name='checkout'),
 ]
 

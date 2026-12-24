@@ -45,7 +45,6 @@
                     <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="{% url 'about'%}">About</a></li>
                     <li class="nav-item"><a class="nav-link" href="{% url 'contact'%}">Contact</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{% url 'student_create'%}">From</a></li>
                     <li class="nav-item"><a class="nav-link" href="{% url 'admin:index'%}">Admin</a></li>
                     <li class="nav-item"><a class="nav-link" href="{% url 'subdata'%}">PDF</a></li>
                     <li class="nav-item"><a class="nav-link" href="{% url 'ch'%}"> User, {{ request.user.username }}</a>
@@ -73,10 +72,17 @@ data-bs-toggle="modal"	            Popup खोलना
 data-bs-toggle="dropdown"	        Dropdown खोलना
 -->
 
+<div>
+
 
     <div class="sec container-fluid px-4 mt-1">
+        
+
         {% for sub in subject %}
         <section class="card" style="max-width: 320px">
+
+
+            
             <div class="card-body">
                 <h5>Book: {{sub.name}}</h2>
                     <h5 class="card-title">Title:{{sub.title}}</h4>
@@ -91,15 +97,25 @@ data-bs-toggle="dropdown"	        Dropdown खोलना
                         <form action="{% url 'add_to_cart' sub.id %}" method="POST">
                             {% csrf_token %}
                             <button type="submit" class="btn btn-warning btn-sm">Add to Cart</button>
-                            <button class="btn btn-success btn-sm">Oder Now</button>
+                            
+                            <a href="{% url 'checkout'%}">oder now</a>
+
+
+
+                            
                         </form>
             </div>
+            
         </section>
         {% empty %}
 
         {% endfor %}
     </div>
     <br><br>
+
+</div>
+
+
 
     {% block content %}
 
