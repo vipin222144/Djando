@@ -7,13 +7,8 @@ from django.contrib.auth import logout
 from .models import Subject,Order,OrderItem
 from django_ratelimit.decorators import ratelimit
 
-def first(request):
+def index(request):
     return render(request,'box/home.html')
-
-
-
-
-
 
 def signup_view(request):
 
@@ -81,7 +76,7 @@ def about(request):
 #@login_required(login_url='login')
 def home(request):
     subject = Subject.objects.all()
-    return render(request, 'box/base.html',{'subject':subject})
+    return render(request, 'box/index.html',{'subject':subject})
 
 @login_required(login_url='login')
 def contact(request):
@@ -293,6 +288,6 @@ def order_now(request, product_id):
 
     request.session.modified = True
 
-    # Checkout page पर भेजना
+
     return redirect('checkout')
 
