@@ -1,12 +1,50 @@
 {% extends 'box/index.html' %}
 
 {% block content %}
-<div class="section">
-    <form action="">
-    <input type="text" placeholder="book">
-    <input type="submit">
+
+
+
+    
+<div>
+ <div class="sec container-fluid px-4 mt-1">
+
+<div class="section container-fluid fixed mt-1">
+    <form action="{% url 'home' %}"class="d-flex" >
+    <input type="text"class=""name="search"   value="{{ request.GET.search }}" placeholder="Search Book...">
+    <button type="submit" class="btn btn-primary btn-sm"><i class="bi bi-search"></i> Search</Search></button>
     </form>
 </div>
-    
+
+
+        
+        {% for sub in subject %}
+        
+        <section class="card" style="max-width: 320px">
+           <div class="card-body">
+                <h5>Book: {{sub.name}}</h2>
+                    <h5 class="card-title">Title:{{sub.title}}</h4>
+                        <p>Code: {{sub.code}}</p>
+                        {% if sub.image %}
+                        <img src="{{ sub.image.url}}" width="200" height="150" alt="{{ sub.name }}">
+                        {% else %}
+                        <p>No Image Available</p>
+                        {% endif %}
+                        <p><i class="bi bi-clock-fill"></i> {{sub.time}}</p>
+                        <p> <i class="bi bi-currency-rupee"></i> {{sub.price}}</p>
+                        <form action="{% url 'add_to_cart' sub.id %}" method="POST">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-warning btn-sm">Add to Cart</button>
+                            <a href="{% url 'checkout'%}">oder now</a>
+                        </form>
+            </div>
+        </section>
+        {% empty %}
+
+        {% endfor %}
+    </div>
+    <br><br>
+
+</div>
+
 {% endblock %}
 

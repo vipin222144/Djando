@@ -6,6 +6,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth import logout
 from .models import Subject,Order,OrderItem
 from django_ratelimit.decorators import ratelimit
+from django.db.models import Q
 
 def index(request):
     return render(request,'box/home.html')
@@ -74,15 +75,40 @@ def about(request):
     return render(request, 'box/about.html')
 
 #@login_required(login_url='login')
+'''
 def home(request):
-    subject = Subject.objects.all()
-    return render(request, 'box/index.html',{'subject':subject})
+    search = request.GET.get('search', '').strip()
 
+    if search:
+        products = Subject.objects.filter( name__icontains=search )
+    else:
+       subject = Subject.objects.all()
+       return render(request, 'box/base.html',{'subject':subject})
+'''
+
+def home(request):
+
+    search = request.GET.get('search', '').strip()
+
+    if search:
+        subject = Subject.objects.filter(
+            name__icontains=search
+        )
+    else:
+        subject = Subject.objects.all()
+
+    return render(request, 'box/base.html', {
+        'subject': subject
+    })
+    
 @login_required(login_url='login')
 def contact(request):
     return render(request, 'box/contact.html')
 
-    
+   
+# Search Home Page
+
+
 
     
 #logout
